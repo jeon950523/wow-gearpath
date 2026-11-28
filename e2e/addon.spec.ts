@@ -258,3 +258,16 @@ test('캐릭터나 상인 관측 없이 공개 성장 가이드를 탐색한다'
   await expect(guide.getByText(/활 도안 특화 15.*Tormented Tantalum ×1/)).toBeVisible();
   expect(outgoing).toEqual([]);
 });
+
+test('장비 성장 비교는 6개 경로를 유지하고 목표 입력을 반영한다',async ({page})=>{
+  await page.clock.setFixedTime(new Date('2026-11-29T03:00:00Z'));
+  await page.route('**/api/realms',route=>route.fulfill({json:{realms:[{slug:'azshara',name:'아즈샤라'}]}}));
+  await page.goto('/');
+  await expect(page.getByRole('option',{name:'아즈샤라',exact:true})).toBeAttached();
+  await page.getByRole('button',{name:'샘플 보기'}).click();
+  const routes=page.getByRole('region',{name:'장비 성장 경로 비교'});
+  await expect(routes.getByRole('row')).toHaveCount(7);
+  await expect(routes.getByRole('rowheader',{name:/주문 제작/})).toBeVisible();
+  await page.getByLabel('목표 평균 아이템 레벨').fill('330');
+  await expect(routes.getByText(/목표 330/)).toBeVisible();
+});

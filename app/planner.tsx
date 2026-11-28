@@ -5,6 +5,8 @@ import {mergeWorldQuestScan} from '../src/world-quests.mjs';
 import {buildWeeklyActivities,activityStatusLabels} from '../src/activity-dashboard.mjs';
 import {formatGoldBalance} from './format-copper';
 import {SavedVariablesImport} from './saved-variables-import';
+import {GrowthRoutesPanel} from './growth-routes-panel';
+import {buildGrowthRoutes} from '../src/engine/growth-routes.mjs';
 import {SeasonCatalogPanel} from './season-catalog-panel';
 import {WorldQuestPanel} from './world-quest-panel';
 import {diagnose} from '../src/engine.mjs';
@@ -187,6 +189,7 @@ export default function Planner() {
       reserve:{[reserveKey]:Number.isSafeInteger(enteredReserve)&&enteredReserve>=0?enteredReserve:0},
       excludeSlots,priority:reserveKey});
   },[snapshot,isSample,savedAt,solo,enteredTarget,enteredReserve,reserveKey,excludeSlots,questRevision]);
+  const growthRoutes=useMemo(()=>snapshot && result ? buildGrowthRoutes(snapshot,result) : [],[snapshot,result]);
   const weekly=useMemo(()=>snapshot && result ? buildWeeklyActivities(snapshot,result) : [],[snapshot,result]);
   const goalGap=result?.rawAverage==null ? null : Math.max(0,result.growth.target-result.rawAverage);
   const trackedGear=result?.gearAnalysis.filter((row:GrowthSlot)=>row.rank!=null) as GrowthSlot[] ?? [];
@@ -261,6 +264,8 @@ export default function Planner() {
           })}
         </div>
       </section>
+      <GrowthRoutesPanel routes={growthRoutes} current={result.rawAverage} target={result.growth.target}
+        performanceReady={result.rawAverage!==null && result.rawAverage>=315} slots={slots} costText={costText} />
       <div className="dashboard-grid">
         <section className="panel" aria-label="오늘 할 일">
           <div className="section-title"><h2>오늘 할 일</h2><span>전역퀘 관측</span></div>
