@@ -11,6 +11,22 @@
   "required": ["schemaVersion"],
   "anyOf": [{"required":["vault"]},{"required":["delveEntrance"]}],
   "$defs": {
+    "history": {
+      "type":"object",
+      "additionalProperties":false,
+      "required":["schemaVersion","context","delveEntrances"],
+      "properties":{
+        "schemaVersion":{"const":1},
+        "context":{"$ref":"#/$defs/context"},
+        "vault":{"allOf":[{"$ref":"#/$defs/vault"},{"properties":{"state":{"enum":["observed","empty"]}}}]},
+        "delveEntrances":{
+          "type":"array",
+          "maxItems":8,
+          "items":{"allOf":[{"$ref":"#/$defs/delveEntrance"},{"properties":{"state":{"enum":["observed","empty"]}}}]}
+        }
+      },
+      "anyOf":[{"required":["vault"]},{"properties":{"delveEntrances":{"minItems":1}}}]
+    },
     "observedAt": {
       "type": "string",
       "format": "date-time",

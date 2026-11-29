@@ -1,5 +1,7 @@
 # 스냅샷 계약 변경 이력
 
+- ACTIVITY-001 · TASK-006-10. 선택적 `extensions.activityHistory` 및 웹 활동 수신을 정의했습니다. 기존 운영 및 진행 계약을 유지합니다.
+
 - ACTIVITY-001 · TASK-006-9. 운영 v1에 선택적 `extensions.activity` 하위 계약을 정의했습니다. 금고 후보와 구렁 입구 관측은 별도이며 기존 진행 필드 의미를 유지합니다. [정본](../docs/contracts/ACTIVITY-001.md)
 
 - 독립 강화 배치 v1 · TASK-006-7. 16개 슬롯별 완결 관측 및 캐릭터별 원문 저장을 정의했습니다. [저장 정본](../docs/contracts/UPGRADE-BATCH-STORAGE.md)
