@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "vault": {
+    "source": "addon",
+    "context": {
+      "region": "kr",
+      "patch": "12.1.5",
+      "build": 70000,
+      "seasonId": "midnight-s2",
+      "level": 90,
+      "specializationIndex": 1,
+      "specializationId": 253,
+      "lootSpecializationId": 0
+    },
+    "state": "observed",
+    "observedAt": "2026-11-25T23:38:00Z",
+    "activityTypes": {"world":6,"dungeon":1,"raid":3,"concession":5},
+    "rewardTypes": {"item":1,"currency":2,"quest":3},
+    "rewardPeriodCurrent": null,
+    "hasAvailableRewards": true,
+    "hasGeneratedRewards": true,
+    "hasInteraction": false,
+    "canClaimRewards": null,
+    "resetSeconds": 400000,
+    "activities": [
+      {
+        "type": 6,
+        "index": 1,
+        "id": 9001,
+        "threshold": 2,
+        "progress": 0,
+        "activityTierID": 0,
+        "level": 0,
+        "rewards": {
+          "state": "observed",
+          "rows": [
+            {
+              "type": 1,
+              "id": 999002,
+              "quantity": 1,
+              "detailState": "observed",
+              "itemLevel": 305,
+              "previewLevel": false
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "delveEntrance": {
+    "source": "addon",
+    "context": {
+      "region": "kr",
+      "patch": "12.1.5",
+      "build": 70000,
+      "seasonId": "midnight-s2",
+      "level": 90,
+      "specializationIndex": 1,
+      "specializationId": 253,
+      "lootSpecializationId": 0
+    },
+    "state": "observed",
+    "observedAt": "2026-11-25T23:39:00Z",
+    "mapID": 9002,
+    "entranceType": 1,
+    "delvesSeason": 2,
+    "tiers": [
+      {"tier":8,"unlocked":false,"difficultyID":0,"suggestedILvl":null},
+      {"tier":9,"unlocked":true,"difficultyID":0,"suggestedILvl":296}
+    ]
+  }
+}
