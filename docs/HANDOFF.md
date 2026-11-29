@@ -1,5 +1,9 @@
 # WoW GearPath 인계
 
+## TASK-006-9 / ADDON-005-9 최소 활동 관측
+
+애드온 제안 `8ce03be4fdf127e570b6fddb245d0fd05cb73a64`에 대응하는 웹 정본은 `8376ec8d461fd188e19335af00d879c5db02a963`의 [ACTIVITY-001](contracts/ACTIVITY-001.md)과 [스키마](../contracts/activity-v1.schema.json)다. 애드온은 검증된 금고·구렁 부분만 운영 `extensions.activity`에 연결한다. 기존 진행 및 저장 소유권을 유지한다. 합성 예제와 운영 내보내기 교차 검증, 실제 요청·미요청·신원 변경 대조 후 웹 수신과 관측 표시를 진행한다. [검수](reports/TASK-006-9-REPORT.md)
+
 ## TASK-006-8 슬롯별 강화 배치 로컬 열람
 
 애드온 브랜치 고정 커밋 `09b08c904539b35dbb688287e368bc5f9852a17e`의 v0.5.0 실제 저장 검수와 웹 합성 검증을 대조했다. 웹의 기존 SavedVariables 입력에서 `WowGearPathIdentityProbe.lua`를 선택하여 캐릭터별 관측을 읽는다. 실제 원본의 브라우저 검증은 후속으로 남아 있다. 인스턴스 미확정 비용은 관측 표시 전용이다. [작업](tasks/TASK-006-8.md) · [검수](reports/TASK-006-8-REPORT.md)
