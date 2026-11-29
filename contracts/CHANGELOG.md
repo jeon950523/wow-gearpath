@@ -1,5 +1,7 @@
 # 스냅샷 계약 변경 이력
 
+- ACTIVITY-001 · TASK-006-9. 운영 v1에 선택적 `extensions.activity` 하위 계약을 정의했습니다. 금고 후보와 구렁 입구 관측은 별도이며 기존 진행 필드 의미를 유지합니다. [정본](../docs/contracts/ACTIVITY-001.md)
+
 - 독립 강화 배치 v1 · TASK-006-7. 16개 슬롯별 완결 관측 및 캐릭터별 원문 저장을 정의했습니다. [저장 정본](../docs/contracts/UPGRADE-BATCH-STORAGE.md)
 
 - v1 · TASK-004. ADDON-003A 0.3.0의 9종 재화와 patch를 유지합니다. `undercoin`, `nebulousVoidcore`, `voidlightMarl` 수신과 선택 ID·범위·상한을 추가했습니다. 소비 검증과 미궁 파편 수신은 별도입니다. [003B 인계](../docs/contracts/ADDON-003B-HANDOFF.md)

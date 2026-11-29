@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ACTIVITY-001 최소 활동 관측 v1 (snapshot-v1 extensions.activity)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const":1},
+    "vault": {"$ref":"#/$defs/vault"},
+    "delveEntrance": {"$ref":"#/$defs/delveEntrance"}
+  },
+  "required": ["schemaVersion"],
+  "anyOf": [{"required":["vault"]},{"required":["delveEntrance"]}],
+  "$defs": {
+    "observedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "region": {"const":"kr"},
+        "patch": {"type":"string","pattern":"^[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}$"},
+        "build": {"type":"integer","minimum":1,"maximum":2147483647},
+        "seasonId": {"type":"string","pattern":"^[a-z0-9-]{1,64}$"},
+        "level": {"type":"integer","minimum":1,"maximum":1000},
+        "specializationIndex": {"type":"integer","minimum":1,"maximum":100},
+        "specializationId": {"type":"integer","minimum":1,"maximum":2147483647},
+        "lootSpecializationId": {"type":"integer","minimum":0,"maximum":2147483647}
+      },
+      "required": [
+        "region",
+        "patch",
+        "build",
+        "seasonId",
+        "level",
+        "specializationIndex",
+        "specializationId",
+        "lootSpecializationId"
+      ]
+    },
+    "vault": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {"const":"addon"},
+        "observedAt": {"$ref":"#/$defs/observedAt"},
+        "context": {"$ref":"#/$defs/context"},
+        "state": {"enum":["observed","empty","notRequested","unobserved","invalid"]},
+        "activityTypes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "world": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+            "dungeon": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+            "raid": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+            "concession": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]}
+          },
+          "required": ["world","dungeon","raid","concession"]
+        },
+        "rewardTypes": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "item": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+            "currency": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+            "quest": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]}
+          },
+          "required": ["item","currency","quest"]
+        },
+        "rewardPeriodCurrent": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "hasAvailableRewards": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "hasGeneratedRewards": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "hasInteraction": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "canClaimRewards": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "resetSeconds": {"anyOf":[{"type":"integer","minimum":0,"maximum":604800},{"type":"null"}]},
+        "activities": {"type":"array","items":{"$ref":"#/$defs/activity"},"maxItems":32}
+      },
+      "required": [
+        "source",
+        "observedAt",
+        "context",
+        "state",
+        "activityTypes",
+        "rewardTypes",
+        "rewardPeriodCurrent",
+        "hasAvailableRewards",
+        "hasGeneratedRewards",
+        "hasInteraction",
+        "canClaimRewards",
+        "resetSeconds",
+        "activities"
+      ],
+      "allOf": [
+        {
+          "if": {"properties":{"state":{"const":"observed"}}},
+          "then": {"properties":{"activities":{"minItems":1}}},
+          "else": {"properties":{"activities":{"maxItems":0}}}
+        },
+        {
+          "if": {"properties":{"state":{"const":"notRequested"}}},
+          "then": {
+            "properties": {
+              "rewardPeriodCurrent": {"type":"null"},
+              "hasAvailableRewards": {"type":"null"},
+              "hasGeneratedRewards": {"type":"null"},
+              "hasInteraction": {"type":"null"},
+              "canClaimRewards": {"type":"null"},
+              "resetSeconds": {"type":"null"}
+            }
+          }
+        }
+      ]
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type":"integer","minimum":0,"maximum":2147483647},
+        "index": {"type":"integer","minimum":1,"maximum":2147483647},
+        "id": {"type":"integer","minimum":1,"maximum":2147483647},
+        "threshold": {"type":"integer","minimum":0,"maximum":2147483647},
+        "progress": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "activityTierID": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "level": {"anyOf":[{"type":"integer","minimum":0,"maximum":10000},{"type":"null"}]},
+        "rewards": {"$ref":"#/$defs/rewards"}
+      },
+      "required": ["type","index","id","threshold","progress","activityTierID","level","rewards"]
+    },
+    "rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {"enum":["observed","empty","notRequested","unobserved","invalid"]},
+        "rows": {"type":"array","items":{"$ref":"#/$defs/reward"},"maxItems":16}
+      },
+      "required": ["state","rows"],
+      "allOf": [
+        {
+          "if": {"properties":{"state":{"const":"observed"}}},
+          "then": {"properties":{"rows":{"minItems":1}}},
+          "else": {"properties":{"rows":{"maxItems":0}}}
+        }
+      ]
+    },
+    "reward": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {"type":"integer","minimum":0,"maximum":2147483647},
+        "id": {"type":"integer","minimum":1,"maximum":2147483647},
+        "quantity": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "detailState": {"enum":["observed","preview","notRequested","unobserved","invalid"]},
+        "itemLevel": {"anyOf":[{"type":"integer","minimum":1,"maximum":10000},{"type":"null"}]},
+        "previewLevel": {"anyOf":[{"type":"boolean"},{"type":"null"}]}
+      },
+      "required": ["type","id","quantity","detailState","itemLevel","previewLevel"],
+      "allOf": [
+        {
+          "if": {"properties":{"detailState":{"const":"observed"}}},
+          "then": {
+            "properties": {"itemLevel":{"type":"integer","minimum":1,"maximum":10000},"previewLevel":{"const":false}}
+          },
+          "else": {"properties":{"itemLevel":{"type":"null"}}}
+        },
+        {
+          "if": {"properties":{"detailState":{"const":"preview"}}},
+          "then": {"properties":{"previewLevel":{"const":true}}},
+          "else": {
+            "if": {"properties":{"detailState":{"enum":["notRequested","unobserved","invalid"]}}},
+            "then": {"properties":{"previewLevel":{"type":"null"}}}
+          }
+        }
+      ]
+    },
+    "delveEntrance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": {"const":"addon"},
+        "observedAt": {"$ref":"#/$defs/observedAt"},
+        "context": {"$ref":"#/$defs/context"},
+        "state": {"enum":["observed","empty","notRequested","unobserved","invalid"]},
+        "mapID": {"anyOf":[{"type":"integer","minimum":1,"maximum":2147483647},{"type":"null"}]},
+        "entranceType": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "delvesSeason": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "tiers": {"type":"array","items":{"$ref":"#/$defs/tier"},"maxItems":32}
+      },
+      "required": ["source","observedAt","context","state","mapID","entranceType","delvesSeason","tiers"],
+      "allOf": [
+        {
+          "if": {"properties":{"state":{"const":"observed"}}},
+          "then": {"properties":{"tiers":{"minItems":1}}},
+          "else": {"properties":{"tiers":{"maxItems":0}}}
+        },
+        {
+          "if": {"properties":{"state":{"const":"observed"}}},
+          "then": {
+            "properties": {
+              "mapID": {"type":"integer","minimum":1,"maximum":2147483647},
+              "entranceType": {"type":"integer","minimum":0,"maximum":2147483647},
+              "delvesSeason": {"type":"integer","minimum":0,"maximum":2147483647}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"state":{"const":"empty"}}},
+          "then": {
+            "properties": {
+              "mapID": {"type":"integer","minimum":1,"maximum":2147483647},
+              "entranceType": {"type":"integer","minimum":0,"maximum":2147483647},
+              "delvesSeason": {"type":"integer","minimum":0,"maximum":2147483647}
+            }
+          }
+        },
+        {
+          "if": {"properties":{"state":{"const":"notRequested"}}},
+          "then": {
+            "properties": {"mapID":{"type":"null"},"entranceType":{"type":"null"},"delvesSeason":{"type":"null"}}
+          }
+        }
+      ]
+    },
+    "tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tier": {"type":"integer","minimum":1,"maximum":32},
+        "unlocked": {"anyOf":[{"type":"boolean"},{"type":"null"}]},
+        "difficultyID": {"anyOf":[{"type":"integer","minimum":0,"maximum":2147483647},{"type":"null"}]},
+        "suggestedILvl": {"anyOf":[{"type":"integer","minimum":1,"maximum":10000},{"type":"null"}]}
+      },
+      "required": ["tier","unlocked","difficultyID","suggestedILvl"]
+    }
+  }
+}
