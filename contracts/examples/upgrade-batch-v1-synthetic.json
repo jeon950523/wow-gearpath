@@ -1,0 +1,149 @@
+{
+  "kind": "wgg-upgrade-batch",
+  "schemaVersion": 1,
+  "diagnosticVersion": "0.5.0",
+  "context": {
+    "patch": "12.1.5",
+    "build": 70961,
+    "regionID": 2,
+    "level": 90,
+    "specializationIndex": 1,
+    "specializationId": 71,
+    "lootSpecializationId": 0,
+    "seasonId": "midnight-s2"
+  },
+  "startedAt": 1795900000,
+  "completedAt": 1795900005,
+  "slots": [
+    {
+      "slot": 1,
+      "visitedAt": 1795900001,
+      "state": "costCandidate",
+      "observation": {
+        "state": "costsObserved",
+        "baseCostState": "unobserved",
+        "identityState": "unresolved",
+        "patch": "12.1.5",
+        "build": 70961,
+        "locale": "koKR",
+        "regionID": 2,
+        "observedAt": 1795900001,
+        "itemId": 999001,
+        "currentRank": 1,
+        "maxRank": 6,
+        "itemLevel": 300,
+        "pvp": false,
+        "upgradeable": true,
+        "watermarkSlot": null,
+        "characterWatermark": null,
+        "accountWatermark": null,
+        "nextRank": 2,
+        "increment": 3,
+        "moneyCopper": 12345,
+        "failurePresent": null,
+        "currencies": [
+          {
+            "id": 999002,
+            "cost": 0,
+            "discounted": true,
+            "watermark": null,
+            "partialTwoHand": null,
+            "accountWide": false,
+            "characterMeets": true
+          }
+        ],
+        "items": []
+      }
+    },
+    {
+      "slot": 2,
+      "visitedAt": 1795900001,
+      "state": "sameLinkBefore",
+      "observation": null
+    },
+    {
+      "slot": 3,
+      "visitedAt": 1795900001,
+      "state": "notUpgradeable",
+      "observation": null
+    },
+    {
+      "slot": 5,
+      "visitedAt": 1795900001,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 6,
+      "visitedAt": 1795900002,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 7,
+      "visitedAt": 1795900002,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 8,
+      "visitedAt": 1795900002,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 9,
+      "visitedAt": 1795900002,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 10,
+      "visitedAt": 1795900003,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 11,
+      "visitedAt": 1795900003,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 12,
+      "visitedAt": 1795900003,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 13,
+      "visitedAt": 1795900003,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 14,
+      "visitedAt": 1795900004,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 15,
+      "visitedAt": 1795900004,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 16,
+      "visitedAt": 1795900004,
+      "state": "slotUnavailable",
+      "observation": null
+    },
+    {
+      "slot": 17,
+      "visitedAt": 1795900004,
+      "state": "slotUnavailable",
+      "observation": null
+    }
+  ]
+}

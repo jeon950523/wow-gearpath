@@ -1,5 +1,9 @@
 # WoW GearPath 인계
 
+## TASK-006-7 슬롯별 강화 배치
+
+애드온 제안 `c13a88bdec8923fed36afdf8bfbfb6f06ade1875`의 [웹 정본](contracts/UPGRADE-BATCH-STORAGE.md)은 `39907f78ddae884971a630020d11104d1a88f836`이다. 애드온 담당은 독립 프로브에서 명시적 수집과 저장을 구현하고, nil과 명시적 false 분리, 두 캐릭터 저장·reload 및 중단 후 기존 원문 보존을 검증한다. 기존 두 저장 계약을 유지한다. 인게임 강화 계산기 UI는 보류하고, `identityState: unresolved`인 비용은 소비 추천에 연결하지 않는다. [합성 예제](../contracts/examples/upgrade-batch-v1-synthetic.json) · [검수](reports/TASK-006-7-REPORT.md)
+
 ## TASK-006-6 장비 성장 경로 MVP
 
 GearPath의 우선순위는 아이템 레벨 성장과 전문화별 장비 성능 최적화 MVP다. 공개 카탈로그는 점진적으로 확장하고, 검증된 추천 경로를 먼저 제공한다. 315는 서비스 경계이며 SIM-001/002는 실제 프로필과 결과 검증 범위에서 준비한다. 본 TASK 및 애드온 담당 영역을 유지한다. [검수](reports/TASK-006-6-REPORT.md)
