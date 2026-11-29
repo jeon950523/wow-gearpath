@@ -1,6 +1,31 @@
 import {expect,test} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 
+test('애드온 Core 생성 활동 JSON에서 금고 후보와 구렁 입구의 관측을 표시한다',async ({page})=>{
+  const raw=readFileSync(new URL('../contracts/examples/activity-addon-0.4.2-generated.json',import.meta.url),'utf8');
+  const fixture=JSON.parse(raw);
+  await page.clock.setFixedTime(new Date(fixture.observedAt));
+  await page.route('**/api/realms',route=>route.fulfill({json:{realms:[{slug:fixture.realm,name:fixture.realmDisplayName}]}}));
+  await page.goto('/');
+  await expect(page.getByRole('option',{name:fixture.realmDisplayName})).toBeAttached();
+  const fields=page.getByLabel('애드온 JSON');
+  await fields.fill(raw);
+  await page.getByRole('button',{name:'JSON 가져오기'}).click();
+  const panel=page.getByRole('region',{name:'금고 및 구렁 관측'});
+  await expect(panel.getByText(/관측 진행 0 \/ 2/)).toBeVisible();
+  await expect(panel.getByText(/보상 후보 .*아이템 레벨 305/)).toBeVisible();
+  await expect(panel.getByText('9단 · 해금 · 권장 아이템 레벨 296')).toBeVisible();
+  const activity=fixture.extensions.activity;
+  fixture.extensions.activityHistory={schemaVersion:1,context:activity.vault.context,vault:activity.vault,
+    delveEntrances:[{...activity.delveEntrance,mapID:9003}]};
+  delete activity.vault;
+  await fields.fill(JSON.stringify(fixture));
+  await page.getByRole('button',{name:'JSON 가져오기'}).click();
+  await expect(panel.getByText('구렁 입구 #9001',{exact:false})).toBeVisible();
+  await expect(panel.getByText('구렁 입구 #9003',{exact:false})).toBeVisible();
+  await expect(panel.getByText(/이전 저장 관측/)).toHaveCount(2);
+});
+
 const data=readFileSync(new URL('../contracts/examples/hunter-regression.json',import.meta.url),'utf8');
 const details=readFileSync(new URL('../contracts/examples/details-0.2.1.json',import.meta.url),'utf8');
 const resourceFixture=readFileSync(new URL('../contracts/examples/resources-0.3.0.json',import.meta.url),'utf8');

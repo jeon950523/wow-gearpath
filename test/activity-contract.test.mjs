@@ -19,7 +19,9 @@ test('활동 하위 계약과 기존 스냅샷·정규화 결과가 호환된다
   const options={now:Date.parse(snapshot.observedAt)};
   assert.ok(validateSnapshot(snapshot));
   assert.ok(validateSnapshot(parent),JSON.stringify(validateSnapshot.errors));
-  assert.deepEqual(parseAddon(JSON.stringify(parent),options),parseAddon(JSON.stringify(snapshot),options));
+  const {extensions,...parsed}=parseAddon(JSON.stringify(parent),options);
+  assert.deepEqual(extensions,{activity:example});
+  assert.deepEqual(parsed,parseAddon(JSON.stringify(snapshot),options));
   assert.ok(validateActivity(example),JSON.stringify(validateActivity.errors));
   assert.ok(validateActivity({schemaVersion:1,delveEntrance:example.delveEntrance}));
   assert.ok(validateActivity({schemaVersion:1,vault:{...example.vault,state:'empty',activities:[]}}));

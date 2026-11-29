@@ -1,5 +1,9 @@
 # WoW GearPath 인계
 
+## TASK-006-10 / ADDON-005-9 활동 수신 및 재접속 보존
+
+애드온 `f1e4400d4e730ac074977c81e87a7f90a2e88910`의 Core 생성 합성 스냅샷을 웹에서 수신했다. 재접속 이후 동일 캐릭터·컨텍스트 성공 관측의 이관은 웹 정본 `c1a61487a5b4ee4b4b6e5ee73f5099e6f6cb3fa4`의 [ACTIVITY-001](contracts/ACTIVITY-001.md) 및 스키마의 `history` 정의를 따른다. 애드온 담당은 입구 키별 보존과 일반 장비 저장 우선을 writer에 구현하고 실제 재접속으로 대조한다. [검수](reports/TASK-006-10-REPORT.md)
+
 ## TASK-006-9 / ADDON-005-9 최소 활동 관측
 
 애드온 제안 `8ce03be4fdf127e570b6fddb245d0fd05cb73a64`에 대응하는 웹 정본은 `8376ec8d461fd188e19335af00d879c5db02a963`의 [ACTIVITY-001](contracts/ACTIVITY-001.md)과 [스키마](../contracts/activity-v1.schema.json)다. 애드온은 검증된 금고·구렁 부분만 운영 `extensions.activity`에 연결한다. 기존 진행 및 저장 소유권을 유지한다. 합성 예제와 운영 내보내기 교차 검증, 실제 요청·미요청·신원 변경 대조 후 웹 수신과 관측 표시를 진행한다. [검수](reports/TASK-006-9-REPORT.md)

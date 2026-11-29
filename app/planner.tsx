@@ -9,6 +9,7 @@ import {GrowthRoutesPanel} from './growth-routes-panel';
 import {buildGrowthRoutes} from '../src/engine/growth-routes.mjs';
 import {SeasonCatalogPanel} from './season-catalog-panel';
 import {WorldQuestPanel} from './world-quest-panel';
+import {ActivityObservationsPanel} from './activity-observations-panel';
 import {diagnose} from '../src/engine.mjs';
 import {sample} from '../src/sample.mjs';
 import {season,resourceDefinitions as runtimeResources} from '../src/rules.mjs';
@@ -245,6 +246,7 @@ export default function Planner() {
       <p role="status">{importStatus}</p>
       {addon && <p>애드온 {addon.addonVersion ?? '버전 미확인'} · 수집 {presentTime(addon.observedAt)} KST · 장비 출처 {combined?.equipmentSource==='addon'?'애드온':'Blizzard'}</p>}
       {addon?.collectionWarnings?.map((warning:string,index:number)=><p className="feedback" key={index}>{warning}</p>)}
+      {addon?.extensions && <ActivityObservationsPanel extensions={addon.extensions} />}
       {equipmentConflict && <label>장비 충돌 해결<select value={prefer} onChange={e=>setPrefer(e.target.value as typeof prefer)}><option value="auto">완전성과 최신성 기준</option><option value="addon">애드온 장비 사용</option><option value="base">Blizzard 장비 사용</option></select></label>}
       <label><span><input style={{width:'auto'}} type="checkbox" checked={solo} onChange={e=>setSolo(e.target.checked)} /> 솔플만 추천</span></label>
     </section>

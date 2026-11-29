@@ -1,5 +1,6 @@
 import {validate, SLOTS} from './engine.mjs';
 import {mergeWorldQuestScan} from './world-quests.mjs';
+import {readActivityExtensions} from './activity-observations.mjs';
 import {season,resourceDefinitions} from './rules.mjs';
 
 export const maxImportBytes = 256 * 1024;
@@ -141,7 +142,7 @@ export function parseAddon(raw, {against=null, now=Date.now(), realms=[]}={}) {
   return validate({
     schemaVersion:1,source:'addon',addonVersion:data.addonVersion??null,region:'kr',realm:data.realm,name:data.name,
     realmDisplayName:text(data.realmDisplayName),seasonId:data.seasonId,patch:data.patch??null,observedAt:data.observedAt,
-    ...worldQuests,...character,profile:{...character,specialization:character.specializationName??null},
+    ...worldQuests,...readActivityExtensions(data,warnings),...character,profile:{...character,specialization:character.specializationName??null},
     fieldSources:{progress:progressSources},weaponMode:data.weaponMode,equipment,resources,progress,
     keystone:capture(data.keystone,['dungeon','level']),collectionWarnings:warnings,
     reportedEquippedAverage:Number.isFinite(data.reportedEquippedAverage)?data.reportedEquippedAverage:null,
