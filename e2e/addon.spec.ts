@@ -5,6 +5,37 @@ const data=readFileSync(new URL('../contracts/examples/hunter-regression.json',i
 const details=readFileSync(new URL('../contracts/examples/details-0.2.1.json',import.meta.url),'utf8');
 const resourceFixture=readFileSync(new URL('../contracts/examples/resources-0.3.0.json',import.meta.url),'utf8');
 
+test('로컬 강화 배치에서 캐릭터를 선택하고 할인·비용을 보며 원본 업로드를 하지 않는다',async ({page})=>{
+  const batch=JSON.parse(readFileSync(new URL('../contracts/examples/upgrade-batch-v1-synthetic.json',import.meta.url),'utf8'));
+  await page.clock.setFixedTime(new Date((batch.completedAt+5)*1000));
+  await page.route('**/api/realms',route=>route.fulfill({json:{realms:[]}}));
+  await page.goto('/');
+  const cost=batch.slots[0].observation.currencies[0];
+  const row=(realm:string)=>`{region="kr",realmDisplayName="${realm}",name="합성",batchJson=${JSON.stringify(JSON.stringify(batch))}}`;
+  const first=row('가상서버가');
+  cost.cost=10;
+  cost.discounted=true;
+  const lua=`WowGearPathUpgradeBatchDB={storageVersion=1,characters={${first},${row('가상서버나')}}}`;
+  const requests:string[]=[];
+  page.on('request',req=>{if(req.method()!=='GET') requests.push(req.url());});
+  await page.getByText('SavedVariables 파일에서 가져오기',{exact:true}).click();
+  const file=page.getByLabel('SavedVariables Lua 파일');
+  const payload={name:'WowGearPathIdentityProbe.lua',mimeType:'text/plain'};
+  await file.setInputFiles({...payload,buffer:Buffer.from(lua)});
+  const panel=page.getByRole('region',{name:'슬롯별 강화 배치'});
+  await expect(panel.getByText(/#\d+ · 0 ·/)).toBeVisible();
+  await page.getByLabel('저장된 캐릭터').selectOption('1');
+  await expect(panel.getByText(/#\d+ · 10 · 할인 적용/)).toBeVisible();
+  await expect(panel.getByText(/장비 인스턴스는 미확정/)).toBeVisible();
+  await expect(page.getByRole('button',{name:'저장 데이터 가져오기'})).toHaveCount(0);
+  await file.setInputFiles({...payload,buffer:Buffer.from(lua+'; run()')});
+  await expect(panel.getByText(/#\d+ · 10 · 할인 적용/)).toBeVisible();
+  await expect(page.getByText('SavedVariables Lua 데이터 형식이 올바르지 않습니다.')).toBeVisible();
+  await page.getByRole('button',{name:'선택한 파일 데이터 지우기'}).click();
+  await expect(panel).toHaveCount(0);
+  expect(requests).toEqual([]);
+});
+
 test('가상 성장 계획만 경로를 표시하고 골드 보존·슬롯 제외 반영',async ({page})=>{
   await page.route('**/api/realms',route=>route.fulfill({json:{realms:[{slug:'azshara',name:'아즈샤라'}]}}));
   await page.goto('/');

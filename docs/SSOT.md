@@ -1,5 +1,9 @@
 # WoW GearPath 기준 문서
 
+## TASK-006-8 강화 배치 열람
+
+독립 강화 배치는 브라우저에서만 가져오며 캐릭터별 슬롯과 저장 당시 비용을 표시한다. 운영 장비 및 재화, 성장 추천은 기존 입력 경로를 사용한다. [정본](contracts/UPGRADE-BATCH-STORAGE.md)
+
 ## 슬롯별 강화 배치 · TASK-006-7
 
 경량 프로브가 독립 SavedVariables에 캐릭터별 최신 완결 배치를 저장하는 [웹 정본](contracts/UPGRADE-BATCH-STORAGE.md)을 확정했다. 기존 운영 및 강화 진단 v1을 유지하며 인스턴스 미확정 관측은 소비 추천에 연결하지 않는다.

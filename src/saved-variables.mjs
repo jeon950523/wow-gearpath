@@ -1,5 +1,6 @@
 import {maxImportBytes,parseAddon} from './addon-import.mjs';
 import {maxUpgradeDiagnosticBytes,parseUpgradeDiagnostic} from './upgrade-diagnostic.mjs';
+import {validateUpgradeBatchStorage} from './upgrade-batch-contract.mjs';
 
 export const maxSavedVariablesBytes=10*1024*1024;
 export const maxSavedVariablesFiles=8;
@@ -164,27 +165,38 @@ function readBoundedLua(raw,roots,maxStringLength) {
   return readLuaData(raw,roots,maxStringLength);
 }
 
+function denseLuaArray(value,limit,positional) {
+  requireStorage(value!==null && typeof value==='object');
+  const count=Object.keys(value).length;
+  requireStorage(count<=limit);
+  return Array.from({length:count},(_,index)=>{
+    requireStorage(positional.get(value)?.has(index+1));
+    return value[index+1];
+  });
+}
+
 // Offline staging for the separate diagnostic root. This does not add a selectable browser import.
 export function decodeGrowthSavedVariables(raw) {
   const {database,positional}=readBoundedLua(raw,['WowGearPathGrowthDiagnosticsDB'],768*1024);
-  function dense(value,limit) {
-    requireStorage(value!==null && typeof value==='object');
-    const count=Object.keys(value).length;
-    requireStorage(count<=limit);
-    return Array.from({length:count},(_,index)=>{
-      requireStorage(positional.get(value)?.has(index+1));
-      return value[index+1];
-    });
-  }
-  const characters=dense(database.characters,16).map(row=>{
+  const characters=denseLuaArray(database.characters,16,positional).map(row=>{
     requireStorage(row!==null && typeof row==='object');
-    return {...row,merchant:dense(row.merchant,8),craft:dense(row.craft,8)};
+    return {...row,merchant:denseLuaArray(row.merchant,8,positional),craft:denseLuaArray(row.craft,8,positional)};
   });
   return {...database,characters};
 }
 
 export function readSavedVariables(raw,options) {
-  const {root,database,positional}=readBoundedLua(raw,['WowGearPathDB','WowGearPathUpgradeDB'],maxImportBytes);
+  const {root,database,positional}=readBoundedLua(raw,
+    ['WowGearPathDB','WowGearPathUpgradeDB','WowGearPathUpgradeBatchDB'],maxImportBytes);
+  if(root==='WowGearPathUpgradeBatchDB'){
+    const characters=denseLuaArray(database.characters,16,positional);
+    const validated=validateUpgradeBatchStorage({...database,characters},options);
+    return Array.from(validated.values(),({entry,batch})=>({
+      kind:'upgrade-batch',json:entry.batchJson,name:entry.name,realm:entry.realmDisplayName,
+      realmDisplayName:entry.realmDisplayName,observedAt:new Date(batch.completedAt*1000).toISOString(),
+      historyJson:null,batch,
+    }));
+  }
   const operational=root==='WowGearPathDB';
   let payloadBytes=0;
   function charge(value,limit) {
