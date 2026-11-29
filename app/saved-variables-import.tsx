@@ -1,10 +1,14 @@
 'use client';
 
 import {useRef,useState} from 'react';
+import {UpgradeBatchPanel} from './upgrade-batch-panel';
 import {latestSavedCharacters,maxSavedVariablesBytes,maxSavedVariablesFiles,readSavedVariables} from '../src/saved-variables.mjs';
 
 type SavedCharacter=ReturnType<typeof readSavedVariables>[number];
 const time=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'});
+const formatLabels:Record<string,string>={snapshot:'운영 스냅샷',upgrade:'강화 진단','upgrade-batch':'강화 배치'};
+const downloadNames:Record<string,string>={snapshot:'gearpath-snapshot.json',upgrade:'gearpath-upgrade-diagnostic.json',
+  'upgrade-batch':'gearpath-upgrade-batch.json'};
 
 export function SavedVariablesImport({disabled,onImport}:{disabled:boolean;onImport:(json:string,history:string|null)=>void}) {
   const [entries,setEntries]=useState<SavedCharacter[]>([]);
@@ -57,18 +61,19 @@ export function SavedVariablesImport({disabled,onImport}:{disabled:boolean;onImp
   const entry=entries[selected];
   return <details className="saved-variables">
     <summary>SavedVariables 파일에서 가져오기</summary>
-    <p>WoW에서 기록한 WowGearPath.lua 파일을 선택하세요. 브라우저에서 읽고 원래 관측 시각을 유지합니다.</p>
+    <p>WoW의 SavedVariables 폴더에서 GearPath 파일을 선택하세요. 슬롯별 강화 비용은 WowGearPathIdentityProbe.lua에서 읽습니다. 파일은 브라우저에서만 처리합니다.</p>
     <label>SavedVariables Lua 파일<input type="file" accept=".lua" multiple disabled={disabled||reading}
       onChange={event=>{const files=Array.from(event.currentTarget.files??[]);event.currentTarget.value='';void readFiles(files);}} /></label>
     <p role="status">{feedback}</p>
     {entry && <>
       <label>저장된 캐릭터<select value={selected} onChange={event=>setSelected(Number(event.target.value))} disabled={disabled||reading}>
-        {entries.map((item,index)=><option key={index} value={index}>{item.name} · {item.realmDisplayName??item.realm} · {item.kind==='upgrade'?'강화 진단':'운영 스냅샷'} · {time.format(new Date(item.observedAt))} KST</option>)}
+        {entries.map((item,index)=><option key={index} value={index}>{item.name} · {item.realmDisplayName??item.realm} · {formatLabels[item.kind]} · {time.format(new Date(item.observedAt))} KST</option>)}
       </select></label>
       {entry.kind==='snapshot' ?
         <button type="button" disabled={disabled||reading} onClick={()=>onImport(entry.json,entry.historyJson)}>저장 데이터 가져오기</button> :
-        <p>별도 강화 진단 자료입니다. 성장 계획과 보유 재화에 반영하지 않습니다.</p>}
-      <button type="button" disabled={reading} onClick={()=>download(entry.json,entry.kind==='upgrade'?'gearpath-upgrade-diagnostic.json':'gearpath-snapshot.json')}>JSON 다운로드</button>
+        entry.kind==='upgrade' && <p>별도 강화 진단 자료입니다. 성장 계획과 보유 재화에 반영하지 않습니다.</p>}
+      {'batch' in entry && entry.batch && <UpgradeBatchPanel slots={entry.batch.slots} completedAt={entry.batch.completedAt} />}
+      <button type="button" disabled={reading} onClick={()=>download(entry.json,downloadNames[entry.kind])}>JSON 다운로드</button>
       {entry.historyJson && <button type="button" disabled={reading}
         onClick={()=>download(entry.historyJson!,'gearpath-world-quests-history.json')}>이전 전역퀘 JSON 다운로드</button>}
       <button type="button" onClick={()=>{revision.current++;setReading(false);setEntries([]);setFeedback('');}}>선택한 파일 데이터 지우기</button>

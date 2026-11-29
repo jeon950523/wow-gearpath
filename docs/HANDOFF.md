@@ -1,5 +1,9 @@
 # WoW GearPath 인계
 
+## TASK-006-8 슬롯별 강화 배치 로컬 열람
+
+애드온 브랜치 고정 커밋 `09b08c904539b35dbb688287e368bc5f9852a17e`의 v0.5.0 실제 저장 검수와 웹 합성 검증을 대조했다. 웹의 기존 SavedVariables 입력에서 `WowGearPathIdentityProbe.lua`를 선택하여 캐릭터별 관측을 읽는다. 실제 원본의 브라우저 검증은 후속으로 남아 있다. 인스턴스 미확정 비용은 관측 표시 전용이다. [작업](tasks/TASK-006-8.md) · [검수](reports/TASK-006-8-REPORT.md)
+
 ## TASK-006-7 슬롯별 강화 배치
 
 애드온 제안 `c13a88bdec8923fed36afdf8bfbfb6f06ade1875`의 [웹 정본](contracts/UPGRADE-BATCH-STORAGE.md)은 `39907f78ddae884971a630020d11104d1a88f836`이다. 애드온 담당은 독립 프로브에서 명시적 수집과 저장을 구현하고, nil과 명시적 false 분리, 두 캐릭터 저장·reload 및 중단 후 기존 원문 보존을 검증한다. 기존 두 저장 계약을 유지한다. 인게임 강화 계산기 UI는 보류하고, `identityState: unresolved`인 비용은 소비 추천에 연결하지 않는다. [합성 예제](../contracts/examples/upgrade-batch-v1-synthetic.json) · [검수](reports/TASK-006-7-REPORT.md)

@@ -26,3 +26,5 @@
 .saved-variables summary{cursor:pointer;color:var(--focus)}
 .saved-variables p,.saved-variables label{margin:8px 0}
 .saved-variables button{margin:4px 8px 4px 0}
+.upgrade-batch-slots{display:grid;gap:8px;list-style:none;padding:0}
+.upgrade-batch-slots>li{padding:8px 12px;border:1px solid var(--line);border-radius:4px}

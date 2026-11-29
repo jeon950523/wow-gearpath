@@ -16,6 +16,25 @@ const base=fixture('addon-0.4.0-generated-base');
 const now=Date.parse(base.observedAt)+2000;
 const options={now};
 const luaJson=value=>JSON.stringify(JSON.stringify(value));
+const batchFixture=fixture('upgrade-batch-v1-synthetic');
+const batchOptions={now:(batchFixture.completedAt+5)*1000};
+const batchRow=(realm,batch)=>`{region="kr",realmDisplayName="${realm}",name="합성",batchJson=${luaJson(batch)}}`;
+const batchLua=rows=>`WowGearPathUpgradeBatchDB={storageVersion=1,characters={${rows}}}`;
+
+test('강화 배치 Lua는 서버가 다른 동명 캐릭터와 실제 0 및 원래 시각을 보존한다',()=>{
+  const first=batchRow('합성서버가',batchFixture);
+  const second=batchRow('합성서버나',batchFixture);
+  const entries=readSavedVariables(batchLua(`[1]=${first},[2]=${second}`),batchOptions);
+  assert.equal(latestSavedCharacters(entries).length,2);
+  assert.equal(entries[0].kind,'upgrade-batch');
+  assert.equal(entries[0].json,JSON.stringify(batchFixture));
+  assert.equal(entries[0].observedAt,new Date(batchFixture.completedAt*1000).toISOString());
+  assert.equal(entries[0].batch.slots[0].observation.currencies[0].cost,0);
+  assert.equal(entries[0].batch.slots[1].observation,null);
+  for(const invalid of [batchLua(`[2]=${first}`),batchLua(`${first},${first}`),batchLua(first)+'; run()',batchLua(first).replace('storageVersion=1','storageVersion=2')]){
+    assert.throws(()=>readSavedVariables(invalid,batchOptions));
+  }
+});
 const legacy=value=>'WowGearPathDB = { ["lastExport"] = '+luaJson(value)+', }';
 const character=(snapshot,history=null)=>`{region="kr",realm="azshara",realmDisplayName="아즈샤라",name=${JSON.stringify(snapshot.name)},snapshotJson=${luaJson(snapshot)}${history?',worldQuestSnapshotJson='+luaJson(history):''}}`;
 const container=rows=>'WowGearPathDB = { storageVersion=1, characters={'+rows+'} }';
